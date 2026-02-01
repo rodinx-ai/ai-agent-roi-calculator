@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent ROI Calculator | Рассчитайте экономию за 60 секунд</title>
+    <meta name="description" content="Интерактивный калькулятор ROI для AI-агентов. Узнайте, сколько сэкономит ваш бизнес на автоматизации процессов через искусственный интеллект.">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-hover: #5568d3;
+            --secondary: #764ba2;
+            --success: #2ECC71;
+            --error: #E74C3C;
+            --warning: #F39C12;
+            --text-dark: #2C3E50;
+            --text-light: #FFFFFF;
+            --text-secondary: #7F8C8D;
+            --bg-light: #FFFFFF;
+            --bg-gray: #f8f9fa;
+            --bg-dark: #2C3E50;
+            --gradient-purple: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-success: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --gradient-warning: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+            --space-xs: 8px;
+            --space-s: 13px;
+            --space-m: 21px;
+            --space-l: 34px;
+            --space-xl: 55px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--space-m);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: var(--gradient-purple);
+            color: white;
+            padding: var(--space-xl) 0;
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: var(--space-m);
+        }
+
+        .hero-title {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: var(--space-m);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 2.5vw, 24px);
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto var(--space-l);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-l);
+            flex-wrap: wrap;
+            margin-top: var(--space-l);
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 40px;
+            font-weight: 900;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* CALCULATOR SECTION */
+        .calculator-section {
+            padding: var(--space-xl) 0;
+            background: var(--bg-gray);
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-l);
+            margin-bottom: var(--space-xl);
+        }
+
+        .calculator-inputs {
+            background: white;
+            padding: var(--space-l);
+            border-radius: 21px;
+            box-shadow: 0 4px 13px rgba(0,0,0,0.1);
+        }
+
+        .calculator-inputs h3 {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: var(--space-l);
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-l);
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: var(--space-s);
+            color: var(--text-dark);
+        }
+
+        .form-group input[type="number"] {
+            width: 100%;
+            padding: 13px 21px;
+            border: 2px solid #ecf0f1;
+            border-radius: 13px;
+            font-size: 18px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+            font-weight: 600;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 13px 21px;
+            border: 2px solid #ecf0f1;
+            border-radius: 13px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+            cursor: pointer;
+            background: white;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .input-hint {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: var(--space-xs);
+        }
+
+        .calculator-result {
+            background: white;
+            padding: var(--space-l);
+            border-radius: 21px;
+            box-shadow: 0 4px 13px rgba(0,0,0,0.1);
+            position: sticky;
+            top: var(--space-m);
+        }
+
+        .result-title {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: var(--space-l);
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .result-cards {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-m);
+        }
+
+        .result-card {
+            padding: var(--space-m);
+            border-radius: 13px;
+            text-align: center;
+        }
+
+        .result-card.current {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1) 0%, rgba(192, 57, 43, 0.1) 100%);
+            border: 2px solid var(--error);
+        }
+
+        .result-card.with-ai {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(39, 174, 96, 0.1) 100%);
+            border: 2px solid var(--success);
+        }
+
+        .result-card.savings {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .result-card-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            opacity: 0.8;
+        }
+
+        .result-card.savings .result-card-label {
+            opacity: 0.95;
+        }
+
+        .result-card-value {
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        .result-card-sub {
+            font-size: 13px;
+            margin-top: var(--space-xs);
+            opacity: 0.7;
+        }
+
+        .result-card.savings .result-card-sub {
+            opacity: 0.9;
+        }
+
+        /* BIG RESULT CARD */
+        .big-result {
+            background: var(--gradient-success);
+            color: white;
+            padding: var(--space-xl);
+            border-radius: 21px;
+            text-align: center;
+            margin: var(--space-xl) 0;
+            box-shadow: 0 12px 32px rgba(17, 153, 142, 0.3);
+        }
+
+        .big-result-title {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: var(--space-l);
+        }
+
+        .big-result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-m);
+        }
+
+        .big-result-item {
+            background: rgba(255,255,255,0.15);
+            padding: var(--space-m);
+            border-radius: 13px;
+        }
+
+        .big-result-icon {
+            font-size: 32px;
+            margin-bottom: var(--space-s);
+        }
+
+        .big-result-value {
+            font-size: 36px;
+            font-weight: 900;
+            display: block;
+            margin-bottom: var(--space-xs);
+        }
+
+        .big-result-label {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        /* FEATURES SECTION */
+        .features-section {
+            padding: var(--space-xl) 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-m);
+            margin-bottom: var(--space-l);
+        }
+
+        .feature-card {
+            background: white;
+            padding: var(--space-l);
+            border-radius: 13px;
+            box-shadow: 0 4px 13px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-m);
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: var(--space-s);
+        }
+
+        .feature-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* PRICING RECOMMENDATION */
+        .pricing-recommendation {
+            background: var(--bg-gray);
+            padding: var(--space-l);
+            border-radius: 21px;
+            margin: var(--space-l) 0;
+            border: 3px solid var(--primary);
+        }
+
+        .pricing-rec-title {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: var(--space-m);
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .pricing-rec-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-l);
+            align-items: center;
+        }
+
+        .pricing-rec-price {
+            text-align: center;
+        }
+
+        .pricing-rec-price-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+        }
+
+        .pricing-rec-price-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .pricing-rec-details ul {
+            list-style: none;
+        }
+
+        .pricing-rec-details li {
+            padding: var(--space-xs) 0;
+            font-size: 15px;
+        }
+
+        .pricing-rec-details li:before {
+            content: "✓ ";
+            color: var(--success);
+            font-weight: 900;
+            margin-right: var(--space-xs);
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 18px 40px;
+            border-radius: 13px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--gradient-purple);
+            color: white;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+            box-shadow: 0 8px 24px rgba(17, 153, 142, 0.4);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(17, 153, 142, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #f8f9ff;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: var(--space-xl) 0;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--space-m);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: var(--space-l);
+        }
+
+        /* FOOTER */
+        .footer {
+            flex-shrink: 0;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: var(--space-l);
+            margin-top: var(--space-xl);
+        }
+
+        .footer p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin: var(--space-xs) 0;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-result {
+                position: static;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: var(--space-m);
+            }
+
+            .big-result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-rec-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-icon">📊</div>
+                <h1 class="hero-title">AI Agent ROI Calculator</h1>
+                <p class="hero-subtitle">
+                    Рассчитайте экономию от внедрения AI-агента за 60 секунд.<br>
+                    Узнайте точный ROI, окупаемость и высвобожденное время для вашего бизнеса.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">90%</span>
+                        <span class="hero-stat-label">экономия времени</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">2-4 мес</span>
+                        <span class="hero-stat-label">окупаемость</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">24/7</span>
+                        <span class="hero-stat-label">работа агента</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALCULATOR SECTION -->
+        <section class="calculator-section">
+            <div class="container">
+                <h2 class="section-title">Рассчитайте свою экономию</h2>
+
+                <div class="calculator-grid">
+                    <!-- INPUTS -->
+                    <div class="calculator-inputs">
+                        <h3>📝 Данные вашего бизнеса</h3>
+
+                        <div class="form-group">
+                            <label for="employees">Сколько сотрудников занимаются задачей?</label>
+                            <input type="number" id="employees" value="3" min="1" max="100">
+                            <div class="input-hint">Например: менеджеры, операторы поддержки, маркетологи</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hoursPerDay">Часов в день тратят на задачу?</label>
+                            <input type="number" id="hoursPerDay" value="6" min="1" max="12" step="0.5">
+                            <div class="input-hint">Среднее время на обработку заявок, контент, аналитику</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlySalary">Зарплата одного сотрудника (₽/мес)?</label>
+                            <input type="number" id="monthlySalary" value="60000" min="20000" max="500000" step="5000">
+                            <div class="input-hint">Включая налоги и бонусы</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskType">Тип задачи:</label>
+                            <select id="taskType">
+                                <option value="support">Клиентская поддержка</option>
+                                <option value="sales">Обработка заявок / Продажи</option>
+                                <option value="content">Генерация контента</option>
+                                <option value="analytics">Аналитика и отчёты</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- RESULT PREVIEW -->
+                    <div class="calculator-result">
+                        <h3 class="result-title">💰 Ваша экономия</h3>
+
+                        <div class="result-cards">
+                            <div class="result-card current">
+                                <div class="result-card-label">Сейчас тратите:</div>
+                                <div class="result-card-value" id="currentCost">—</div>
+                                <div class="result-card-sub">в месяц</div>
+                            </div>
+
+                            <div class="result-card with-ai">
+                                <div class="result-card-label">С AI-агентом:</div>
+                                <div class="result-card-value" id="aiCost">—</div>
+                                <div class="result-card-sub">в месяц</div>
+                            </div>
+
+                            <div class="result-card savings">
+                                <div class="result-card-label">Экономия за год:</div>
+                                <div class="result-card-value" id="yearlySavings">—</div>
+                                <div class="result-card-sub" id="monthlySavings">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BIG RESULT CARD -->
+                <div class="big-result">
+                    <div class="big-result-title">🎯 Ваши результаты с AI-агентом</div>
+
+                    <div class="big-result-grid">
+                        <div class="big-result-item">
+                            <div class="big-result-icon">💰</div>
+                            <span class="big-result-value" id="totalROI">—</span>
+                            <div class="big-result-label">ROI через 12 месяцев</div>
+                        </div>
+
+                        <div class="big-result-item">
+                            <div class="big-result-icon">⏱️</div>
+                            <span class="big-result-value" id="paybackTime">—</span>
+                            <div class="big-result-label">Окупаемость</div>
+                        </div>
+
+                        <div class="big-result-item">
+                            <div class="big-result-icon">🚀</div>
+                            <span class="big-result-value" id="timeSaved">—</span>
+                            <div class="big-result-label">Высвобождается времени</div>
+                        </div>
+
+                        <div class="big-result-item">
+                            <div class="big-result-icon">📈</div>
+                            <span class="big-result-value" id="efficiency">90%</span>
+                            <div class="big-result-label">Рост эффективности</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRICING RECOMMENDATION -->
+                <div class="pricing-recommendation" id="pricingRec">
+                    <div class="pricing-rec-title">💡 Рекомендуем для вас</div>
+                    <div class="pricing-rec-content">
+                        <div class="pricing-rec-price">
+                            <span class="pricing-rec-price-value" id="recPrice">—</span>
+                            <div class="pricing-rec-price-label">стоимость разработки</div>
+                        </div>
+                        <div class="pricing-rec-details">
+                            <ul id="recFeatures">
+                                <!-- Заполняется JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">Что входит в AI-агента</h2>
+
+                <div class="features-grid" id="featuresGrid">
+                    <!-- Заполняется JS в зависимости от типа задачи -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="cta-section">
+            <div class="container">
+                <h2 class="section-title">Готовы начать?</h2>
+                <p style="font-size: 18px; color: var(--text-secondary); max-width: 600px; margin: 0 auto var(--space-l);">
+                    Получите персональное коммерческое предложение с детальным расчётом и планом внедрения
+                </p>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-success" id="getProposalBtn">
+                        📩 Получить коммерческое предложение
+                    </button>
+                    <button class="btn btn-primary" id="downloadPDFBtn">
+                        📄 Скачать расчёт в PDF
+                    </button>
+                    <a href="https://rodinx-ai.github.io/ai-agent-configurator/" class="btn btn-secondary">
+                        🤖 Пройти квиз подбора агента
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>🚀 AI Agent ROI Calculator | <a href="https://rodinx.ai">RodinX.ai</a> | 2026</p>
+            <p>Создано с помощью однофайловой системы RodinX Design System</p>
+        </div>
+    </footer>
+
+    <script>
+        var taskFeatures = {
+            support: [
+                { icon: '💬', title: 'Ответы на FAQ 24/7', text: 'Агент обрабатывает типовые вопросы клиентов круглосуточно' },
+                { icon: '🎯', title: 'Эскалация сложных кейсов', text: 'Умные сценарии передачи человеку при необходимости' },
+                { icon: '📚', title: 'База знаний', text: 'RAG-система для точных ответов на основе документации' },
+                { icon: '🌐', title: 'Мультиканальность', text: 'Работа в Telegram, на сайте, в email одновременно' }
+            ],
+            sales: [
+                { icon: '🎯', title: 'Квалификация лидов', text: 'Автоматическая оценка готовности и потенциала клиента' },
+                { icon: '📝', title: 'Запись в CRM', text: 'Интеграция с AmoCRM, Bitrix24, HubSpot' },
+                { icon: '🔔', title: 'Умные уведомления', text: 'Менеджер получает только горячие лиды' },
+                { icon: '💬', title: 'Персонализация', text: 'Предложения адаптируются под ответы клиента' }
+            ],
+            content: [
+                { icon: '✍️', title: 'Генерация постов', text: 'Контент для соцсетей в стиле вашего бренда' },
+                { icon: '📧', title: 'Email-рассылки', text: 'Персонализированные письма и последовательности' },
+                { icon: '📊', title: 'SEO-тексты', text: 'Статьи для блога с учётом ключевых слов' },
+                { icon: '🎨', title: 'A/B тестирование', text: 'Генерация нескольких вариантов для выбора лучшего' }
+            ],
+            analytics: [
+                { icon: '📊', title: 'Сбор данных', text: 'Автоматическая агрегация из всех источников' },
+                { icon: '🔍', title: 'Поиск трендов', text: 'Выявление паттернов и аномалий в данных' },
+                { icon: '📈', title: 'Прогнозы', text: 'ML-модели для предсказания метрик' },
+                { icon: '📋', title: 'Автоотчёты', text: 'Еженедельные insights и рекомендации' }
+            ]
+        };
+
+        var pricingTiers = {
+            basic: {
+                price: '120 000 ₽',
+                features: [
+                    'MVP за 2 недели',
+                    'Один канал (Telegram или Web)',
+                    'Базовая логика обработки',
+                    'До 1000 запросов/месяц',
+                    'Документация и обучение'
+                ]
+            },
+            standard: {
+                price: '250 000 ₽',
+                features: [
+                    'Production-ready за 4 недели',
+                    'Мультиканальность',
+                    'Интеграция с CRM и email',
+                    'До 10 000 запросов/месяц',
+                    'Аналитический дашборд',
+                    '3 месяца техподдержки'
+                ]
+            },
+            enterprise: {
+                price: 'от 500 000 ₽',
+                features: [
+                    'Кастомная архитектура',
+                    'Мультиагентная система',
+                    'Неограниченные интеграции',
+                    'Безлимитные запросы',
+                    'Выделенная команда',
+                    'SLA 99.9% uptime'
+                ]
+            }
+        };
+
+        function formatMoney(value) {
+            return Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function calculate() {
+            var employees = parseInt(document.getElementById('employees').value) || 1;
+            var hoursPerDay = parseFloat(document.getElementById('hoursPerDay').value) || 1;
+            var monthlySalary = parseInt(document.getElementById('monthlySalary').value) || 20000;
+            var taskType = document.getElementById('taskType').value;
+
+            var workDaysPerMonth = 22;
+            var totalHoursMonth = employees * hoursPerDay * workDaysPerMonth;
+            var hourlyRate = monthlySalary / (8 * workDaysPerMonth);
+
+            var currentCostMonth = totalHoursMonth * hourlyRate;
+            var aiReduction = 0.90;
+            var aiCostMonth = currentCostMonth * (1 - aiReduction);
+            var savingsMonth = currentCostMonth - aiCostMonth;
+            var savingsYear = savingsMonth * 12;
+
+            var projectCost = 120000;
+            if (savingsYear > 400000 && savingsYear < 800000) projectCost = 180000;
+            if (savingsYear >= 800000 && savingsYear < 1500000) projectCost = 250000;
+            if (savingsYear >= 1500000) projectCost = 500000;
+
+            var paybackMonths = Math.ceil(projectCost / savingsMonth);
+            var roi = Math.round(((savingsYear - projectCost) / projectCost) * 100);
+            var timeSavedHours = Math.round(totalHoursMonth * aiReduction);
+
+            document.getElementById('currentCost').textContent = formatMoney(currentCostMonth) + ' ₽';
+            document.getElementById('aiCost').textContent = formatMoney(aiCostMonth) + ' ₽';
+            document.getElementById('yearlySavings').textContent = '+' + formatMoney(savingsYear) + ' ₽';
+            document.getElementById('monthlySavings').textContent = '+' + formatMoney(savingsMonth) + ' ₽/мес';
+
+            document.getElementById('totalROI').textContent = roi + '%';
+            document.getElementById('paybackTime').textContent = paybackMonths + ' мес';
+            document.getElementById('timeSaved').textContent = timeSavedHours + ' ч/мес';
+
+            var tier = 'basic';
+            if (projectCost >= 180000 && projectCost < 250000) tier = 'standard';
+            if (projectCost >= 250000) tier = 'enterprise';
+
+            document.getElementById('recPrice').textContent = pricingTiers[tier].price;
+
+            var recFeatures = document.getElementById('recFeatures');
+            recFeatures.innerHTML = '';
+            pricingTiers[tier].features.forEach(function(feature) {
+                var li = document.createElement('li');
+                li.textContent = feature;
+                recFeatures.appendChild(li);
+            });
+
+            updateFeatures(taskType);
+        }
+
+        function updateFeatures(taskType) {
+            var featuresGrid = document.getElementById('featuresGrid');
+            featuresGrid.innerHTML = '';
+
+            taskFeatures[taskType].forEach(function(feature) {
+                var card = document.createElement('div');
+                card.className = 'feature-card';
+                card.innerHTML = '<div class="feature-icon">' + feature.icon + '</div>' +
+                                '<div class="feature-title">' + feature.title + '</div>' +
+                                '<div class="feature-text">' + feature.text + '</div>';
+                featuresGrid.appendChild(card);
+            });
+        }
+
+        function init() {
+            calculate();
+
+            document.getElementById('employees').addEventListener('input', calculate);
+            document.getElementById('hoursPerDay').addEventListener('input', calculate);
+            document.getElementById('monthlySalary').addEventListener('input', calculate);
+            document.getElementById('taskType').addEventListener('change', calculate);
+
+            document.getElementById('getProposalBtn').addEventListener('click', function() {
+                var employees = document.getElementById('employees').value;
+                var hours = document.getElementById('hoursPerDay').value;
+                var salary = document.getElementById('monthlySalary').value;
+                var taskType = document.getElementById('taskType').value;
+                var savings = document.getElementById('yearlySavings').textContent;
+
+                var message = '🚀 Новая заявка с ROI Calculator!
+
+' +
+                              '📋 Данные:
+' +
+                              '- Сотрудников: ' + employees + '
+' +
+                              '- Часов/день: ' + hours + '
+' +
+                              '- Зарплата: ' + salary + ' ₽
+' +
+                              '- Тип задачи: ' + taskType + '
+' +
+                              '- Экономия: ' + savings + '
+
+' +
+                              'Клиент хочет КП!';
+
+                alert('Спасибо за интерес! В production версии заявка отправится менеджеру.
+
+Данные:
+' + message);
+            });
+
+            document.getElementById('downloadPDFBtn').addEventListener('click', function() {
+                alert('📄 Функция генерации PDF будет доступна в полной версии.
+
+В PDF войдёт:
+- Детальный расчёт ROI
+- Сравнение до/после
+- Рекомендации по внедрению
+- Коммерческое предложение');
+            });
+
+            console.log('📊 AI Agent ROI Calculator загружен!');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+
+</body>
+</html>
