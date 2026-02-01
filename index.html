@@ -25,7 +25,6 @@
             --bg-dark: #2C3E50;
             --gradient-purple: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             --gradient-success: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            --gradient-warning: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
             --space-xs: 8px;
             --space-s: 13px;
             --space-m: 21px;
@@ -63,7 +62,6 @@
             padding: 0 var(--space-m);
         }
 
-        /* HERO SECTION */
         .hero {
             background: var(--gradient-purple);
             color: white;
@@ -113,7 +111,6 @@
             opacity: 0.9;
         }
 
-        /* CALCULATOR SECTION */
         .calculator-section {
             padding: var(--space-xl) 0;
             background: var(--bg-gray);
@@ -272,7 +269,6 @@
             opacity: 0.9;
         }
 
-        /* BIG RESULT CARD */
         .big-result {
             background: var(--gradient-success);
             color: white;
@@ -318,14 +314,15 @@
             opacity: 0.95;
         }
 
-        /* FEATURES SECTION */
         .features-section {
             padding: var(--space-xl) 0;
         }
 
-        .features-grid {
+        /* BENTO BOX LAYOUT */
+        .features-bento {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
             gap: var(--space-m);
             margin-bottom: var(--space-l);
         }
@@ -336,11 +333,34 @@
             border-radius: 13px;
             box-shadow: 0 4px 13px rgba(0,0,0,0.1);
             transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .feature-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .feature-card:nth-child(1) {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+        }
+
+        .feature-card:nth-child(2) {
+            grid-column: 3 / 5;
+            grid-row: 1 / 2;
+        }
+
+        .feature-card:nth-child(3) {
+            grid-column: 1 / 3;
+            grid-row: 2 / 3;
+        }
+
+        .feature-card:nth-child(4) {
+            grid-column: 3 / 5;
+            grid-row: 2 / 3;
         }
 
         .feature-icon {
@@ -360,43 +380,62 @@
             line-height: 1.6;
         }
 
-        /* PRICING RECOMMENDATION */
         .pricing-recommendation {
-            background: var(--bg-gray);
+            background: white;
             padding: var(--space-l);
             border-radius: 21px;
             margin: var(--space-l) 0;
             border: 3px solid var(--primary);
+            box-shadow: 0 4px 13px rgba(0,0,0,0.1);
         }
 
         .pricing-rec-title {
             font-size: 24px;
             font-weight: 900;
-            margin-bottom: var(--space-m);
+            margin-bottom: var(--space-s);
             color: var(--primary);
             text-align: center;
+        }
+
+        .pricing-rec-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: var(--space-l);
         }
 
         .pricing-rec-content {
             display: grid;
-            grid-template-columns: 1fr 2fr;
+            grid-template-columns: 1fr 1.5fr 1.5fr;
             gap: var(--space-l);
-            align-items: center;
+            align-items: start;
         }
 
         .pricing-rec-price {
             text-align: center;
+            padding: var(--space-m);
+            background: var(--bg-gray);
+            border-radius: 13px;
+        }
+
+        .pricing-rec-tier {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--space-s);
         }
 
         .pricing-rec-price-value {
-            font-size: 48px;
+            font-size: 36px;
             font-weight: 900;
             color: var(--primary);
             display: block;
+            margin-bottom: var(--space-xs);
+            white-space: nowrap;
         }
 
         .pricing-rec-price-label {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-secondary);
         }
 
@@ -416,7 +455,31 @@
             margin-right: var(--space-xs);
         }
 
-        /* BUTTONS */
+        .pricing-rec-why {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            padding: var(--space-m);
+            border-radius: 13px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .pricing-rec-why h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: var(--space-s);
+            color: var(--primary);
+        }
+
+        .pricing-rec-why p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-s);
+        }
+
+        .pricing-rec-why p:last-child {
+            margin-bottom: 0;
+        }
+
         .btn {
             padding: 18px 40px;
             border-radius: 13px;
@@ -476,7 +539,6 @@
             margin-top: var(--space-l);
         }
 
-        /* FOOTER */
         .footer {
             flex-shrink: 0;
             background: var(--bg-dark);
@@ -502,7 +564,6 @@
             text-decoration: underline;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 768px) {
             .calculator-grid {
                 grid-template-columns: 1fr;
@@ -525,6 +586,19 @@
                 grid-template-columns: 1fr;
             }
 
+            .features-bento {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .feature-card:nth-child(1),
+            .feature-card:nth-child(2),
+            .feature-card:nth-child(3),
+            .feature-card:nth-child(4) {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
             .cta-buttons {
                 flex-direction: column;
             }
@@ -538,7 +612,6 @@
 <body>
 
     <main>
-        <!-- HERO SECTION -->
         <section class="hero">
             <div class="container">
                 <div class="hero-icon">📊</div>
@@ -565,13 +638,11 @@
             </div>
         </section>
 
-        <!-- CALCULATOR SECTION -->
         <section class="calculator-section">
             <div class="container">
                 <h2 class="section-title">Рассчитайте свою экономию</h2>
 
                 <div class="calculator-grid">
-                    <!-- INPUTS -->
                     <div class="calculator-inputs">
                         <h3>📝 Данные вашего бизнеса</h3>
 
@@ -596,60 +667,59 @@
                         <div class="form-group">
                             <label for="taskType">Тип задачи:</label>
                             <select id="taskType">
-                                <option value="support">Клиентская поддержка</option>
-                                <option value="sales">Обработка заявок / Продажи</option>
-                                <option value="content">Генерация контента</option>
-                                <option value="analytics">Аналитика и отчёты</option>
+                                <option value="support">Клиентская поддержка (×1.0)</option>
+                                <option value="sales">Обработка заявок / Продажи (×1.2)</option>
+                                <option value="content">Генерация контента (×0.9)</option>
+                                <option value="analytics">Аналитика и отчёты (×1.3)</option>
                             </select>
+                            <div class="input-hint">Коэффициент отражает среднюю стоимость специалистов</div>
                         </div>
                     </div>
 
-                    <!-- RESULT PREVIEW -->
                     <div class="calculator-result">
                         <h3 class="result-title">💰 Ваша экономия</h3>
 
                         <div class="result-cards">
                             <div class="result-card current">
                                 <div class="result-card-label">Сейчас тратите:</div>
-                                <div class="result-card-value" id="currentCost">—</div>
+                                <div class="result-card-value" id="currentCost">135 036 ₽</div>
                                 <div class="result-card-sub">в месяц</div>
                             </div>
 
                             <div class="result-card with-ai">
                                 <div class="result-card-label">С AI-агентом:</div>
-                                <div class="result-card-value" id="aiCost">—</div>
+                                <div class="result-card-value" id="aiCost">13 504 ₽</div>
                                 <div class="result-card-sub">в месяц</div>
                             </div>
 
                             <div class="result-card savings">
                                 <div class="result-card-label">Экономия за год:</div>
-                                <div class="result-card-value" id="yearlySavings">—</div>
-                                <div class="result-card-sub" id="monthlySavings">—</div>
+                                <div class="result-card-value" id="yearlySavings">+1 458 384 ₽</div>
+                                <div class="result-card-sub" id="monthlySavings">+121 532 ₽/мес</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- BIG RESULT CARD -->
                 <div class="big-result">
                     <div class="big-result-title">🎯 Ваши результаты с AI-агентом</div>
 
                     <div class="big-result-grid">
                         <div class="big-result-item">
                             <div class="big-result-icon">💰</div>
-                            <span class="big-result-value" id="totalROI">—</span>
+                            <span class="big-result-value" id="totalROI">483%</span>
                             <div class="big-result-label">ROI через 12 месяцев</div>
                         </div>
 
                         <div class="big-result-item">
                             <div class="big-result-icon">⏱️</div>
-                            <span class="big-result-value" id="paybackTime">—</span>
+                            <span class="big-result-value" id="paybackTime">3 мес</span>
                             <div class="big-result-label">Окупаемость</div>
                         </div>
 
                         <div class="big-result-item">
                             <div class="big-result-icon">🚀</div>
-                            <span class="big-result-value" id="timeSaved">—</span>
+                            <span class="big-result-value" id="timeSaved">356 ч/мес</span>
                             <div class="big-result-label">Высвобождается времени</div>
                         </div>
 
@@ -661,36 +731,68 @@
                     </div>
                 </div>
 
-                <!-- PRICING RECOMMENDATION -->
-                <div class="pricing-recommendation" id="pricingRec">
+                <div class="pricing-recommendation">
                     <div class="pricing-rec-title">💡 Рекомендуем для вас</div>
+                    <div class="pricing-rec-subtitle" id="recSubtitle">Тариф "Стандарт" — оптимален для вашего объёма задач</div>
                     <div class="pricing-rec-content">
                         <div class="pricing-rec-price">
-                            <span class="pricing-rec-price-value" id="recPrice">—</span>
+                            <div class="pricing-rec-tier" id="recTier">Стандарт</div>
+                            <span class="pricing-rec-price-value" id="recPrice">250 000 ₽</span>
                             <div class="pricing-rec-price-label">стоимость разработки</div>
                         </div>
                         <div class="pricing-rec-details">
+                            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: var(--space-m);">Что входит:</h4>
                             <ul id="recFeatures">
-                                <!-- Заполняется JS -->
+                                <li>Production-ready за 4 недели</li>
+                                <li>Мультиканальность</li>
+                                <li>Интеграция с CRM и email</li>
+                                <li>До 10 000 запросов/месяц</li>
+                                <li>Аналитический дашборд</li>
+                                <li>3 месяца техподдержки</li>
                             </ul>
+                        </div>
+                        <div class="pricing-rec-why">
+                            <h4>Почему этот тариф?</h4>
+                            <div id="recWhyContent">
+                                <p>При вашем объёме задач и экономии <strong>1,4+ млн ₽/год</strong>, тариф "Стандарт" окупится за <strong>3 месяца</strong>.</p>
+                                <p>Вы получите полноценную production-систему с мультиканальностью, интеграциями и аналитикой — всё необходимое для масштабирования бизнеса.</p>
+                                <p><strong>ROI 483%</strong> через год означает, что каждый вложенный рубль принесёт почти 5 рублей прибыли.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FEATURES SECTION -->
         <section class="features-section">
             <div class="container">
                 <h2 class="section-title">Что входит в AI-агента</h2>
 
-                <div class="features-grid" id="featuresGrid">
-                    <!-- Заполняется JS в зависимости от типа задачи -->
+                <div class="features-bento" id="featuresGrid">
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <div class="feature-title">Ответы на FAQ 24/7</div>
+                        <div class="feature-text">Агент обрабатывает типовые вопросы клиентов круглосуточно</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-title">Эскалация сложных кейсов</div>
+                        <div class="feature-text">Умные сценарии передачи человеку при необходимости</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <div class="feature-title">База знаний</div>
+                        <div class="feature-text">RAG-система для точных ответов на основе документации</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-title">Мультиканальность</div>
+                        <div class="feature-text">Работа в Telegram, на сайте, в email одновременно</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- CTA SECTION -->
         <section class="cta-section">
             <div class="container">
                 <h2 class="section-title">Готовы начать?</h2>
@@ -699,9 +801,9 @@
                 </p>
 
                 <div class="cta-buttons">
-                    <button class="btn btn-success" id="getProposalBtn">
-                        📩 Получить коммерческое предложение
-                    </button>
+                    <a href="https://t.me/rodinx_ai" class="btn btn-success" target="_blank">
+                        💬 Обсудить в Telegram с экспертом
+                    </a>
                     <button class="btn btn-primary" id="downloadPDFBtn">
                         📄 Скачать расчёт в PDF
                     </button>
@@ -713,7 +815,6 @@
         </section>
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <p>🚀 AI Agent ROI Calculator | <a href="https://rodinx.ai">RodinX.ai</a> | 2026</p>
@@ -721,7 +822,17 @@
         </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
+        var calculationData = {};
+
+        var taskTypeMultipliers = {
+            support: 1.0,
+            sales: 1.2,
+            content: 0.9,
+            analytics: 1.3
+        };
+
         var taskFeatures = {
             support: [
                 { icon: '💬', title: 'Ответы на FAQ 24/7', text: 'Агент обрабатывает типовые вопросы клиентов круглосуточно' },
@@ -751,17 +862,22 @@
 
         var pricingTiers = {
             basic: {
+                name: 'Базовый',
                 price: '120 000 ₽',
+                subtitle: 'Тариф "Базовый" — для старта с минимальными вложениями',
                 features: [
                     'MVP за 2 недели',
                     'Один канал (Telegram или Web)',
                     'Базовая логика обработки',
-                    'До 1000 запросов/месяц',
+                    'До 1 000 запросов/месяц',
                     'Документация и обучение'
-                ]
+                ],
+                why: 'небольшой объём задач и экономии до 400 тыс ₽/год'
             },
             standard: {
+                name: 'Стандарт',
                 price: '250 000 ₽',
+                subtitle: 'Тариф "Стандарт" — оптимален для вашего объёма задач',
                 features: [
                     'Production-ready за 4 недели',
                     'Мультиканальность',
@@ -769,10 +885,13 @@
                     'До 10 000 запросов/месяц',
                     'Аналитический дашборд',
                     '3 месяца техподдержки'
-                ]
+                ],
+                why: 'объёме задач и экономии от 400 тыс до 1,5 млн ₽/год'
             },
             enterprise: {
+                name: 'Enterprise',
                 price: 'от 500 000 ₽',
+                subtitle: 'Тариф "Enterprise" — для масштабных проектов',
                 features: [
                     'Кастомная архитектура',
                     'Мультиагентная система',
@@ -780,12 +899,13 @@
                     'Безлимитные запросы',
                     'Выделенная команда',
                     'SLA 99.9% uptime'
-                ]
+                ],
+                why: 'высоком объёме и экономии 1,5+ млн ₽/год'
             }
         };
 
         function formatMoney(value) {
-            return Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            return Math.round(value).toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1 ');
         }
 
         function calculate() {
@@ -794,9 +914,12 @@
             var monthlySalary = parseInt(document.getElementById('monthlySalary').value) || 20000;
             var taskType = document.getElementById('taskType').value;
 
+            var multiplier = taskTypeMultipliers[taskType] || 1.0;
+            var adjustedSalary = monthlySalary * multiplier;
+
             var workDaysPerMonth = 22;
             var totalHoursMonth = employees * hoursPerDay * workDaysPerMonth;
-            var hourlyRate = monthlySalary / (8 * workDaysPerMonth);
+            var hourlyRate = adjustedSalary / (8 * workDaysPerMonth);
 
             var currentCostMonth = totalHoursMonth * hourlyRate;
             var aiReduction = 0.90;
@@ -804,14 +927,39 @@
             var savingsMonth = currentCostMonth - aiCostMonth;
             var savingsYear = savingsMonth * 12;
 
+            var tier = 'basic';
             var projectCost = 120000;
-            if (savingsYear > 400000 && savingsYear < 800000) projectCost = 180000;
-            if (savingsYear >= 800000 && savingsYear < 1500000) projectCost = 250000;
-            if (savingsYear >= 1500000) projectCost = 500000;
+            if (savingsYear >= 400000 && savingsYear < 1500000) {
+                tier = 'standard';
+                projectCost = 250000;
+            }
+            if (savingsYear >= 1500000) {
+                tier = 'enterprise';
+                projectCost = 500000;
+            }
 
             var paybackMonths = Math.ceil(projectCost / savingsMonth);
             var roi = Math.round(((savingsYear - projectCost) / projectCost) * 100);
             var timeSavedHours = Math.round(totalHoursMonth * aiReduction);
+
+            calculationData = {
+                employees: employees,
+                hoursPerDay: hoursPerDay,
+                monthlySalary: monthlySalary,
+                taskType: taskType,
+                multiplier: multiplier,
+                adjustedSalary: adjustedSalary,
+                currentCostMonth: currentCostMonth,
+                aiCostMonth: aiCostMonth,
+                savingsMonth: savingsMonth,
+                savingsYear: savingsYear,
+                projectCost: projectCost,
+                tier: tier,
+                paybackMonths: paybackMonths,
+                roi: roi,
+                timeSavedHours: timeSavedHours,
+                efficiency: 90
+            };
 
             document.getElementById('currentCost').textContent = formatMoney(currentCostMonth) + ' ₽';
             document.getElementById('aiCost').textContent = formatMoney(aiCostMonth) + ' ₽';
@@ -821,20 +969,27 @@
             document.getElementById('totalROI').textContent = roi + '%';
             document.getElementById('paybackTime').textContent = paybackMonths + ' мес';
             document.getElementById('timeSaved').textContent = timeSavedHours + ' ч/мес';
+            document.getElementById('efficiency').textContent = '90%';
 
-            var tier = 'basic';
-            if (projectCost >= 180000 && projectCost < 250000) tier = 'standard';
-            if (projectCost >= 250000) tier = 'enterprise';
-
-            document.getElementById('recPrice').textContent = pricingTiers[tier].price;
+            var selectedTier = pricingTiers[tier];
+            document.getElementById('recTier').textContent = selectedTier.name;
+            document.getElementById('recPrice').textContent = selectedTier.price;
+            document.getElementById('recSubtitle').textContent = selectedTier.subtitle;
 
             var recFeatures = document.getElementById('recFeatures');
             recFeatures.innerHTML = '';
-            pricingTiers[tier].features.forEach(function(feature) {
+            for (var i = 0; i < selectedTier.features.length; i++) {
                 var li = document.createElement('li');
-                li.textContent = feature;
+                li.textContent = selectedTier.features[i];
                 recFeatures.appendChild(li);
-            });
+            }
+
+            var roiMultiple = (Math.round((roi / 100 + 1) * 10) / 10);
+            var whyHTML = '<p>При вашем объёме задач и экономии <strong>' + formatMoney(savingsYear) + ' ₽/год</strong>, тариф "' + selectedTier.name + '" окупится за <strong>' + paybackMonths + ' ' + (paybackMonths === 1 ? 'месяц' : (paybackMonths < 5 ? 'месяца' : 'месяцев')) + '</strong>.</p>';
+            whyHTML += '<p>Вы получите полноценную production-систему с мультиканальностью, интеграциями и аналитикой — всё необходимое для масштабирования бизнеса.</p>';
+            whyHTML += '<p><strong>ROI ' + roi + '%</strong> через год означает, что каждый вложенный рубль принесёт ' + roiMultiple + ' рублей прибыли.</p>';
+
+            document.getElementById('recWhyContent').innerHTML = whyHTML;
 
             updateFeatures(taskType);
         }
@@ -843,17 +998,158 @@
             var featuresGrid = document.getElementById('featuresGrid');
             featuresGrid.innerHTML = '';
 
-            taskFeatures[taskType].forEach(function(feature) {
+            var features = taskFeatures[taskType];
+            for (var i = 0; i < features.length; i++) {
                 var card = document.createElement('div');
                 card.className = 'feature-card';
-                card.innerHTML = '<div class="feature-icon">' + feature.icon + '</div>' +
-                                '<div class="feature-title">' + feature.title + '</div>' +
-                                '<div class="feature-text">' + feature.text + '</div>';
+                card.innerHTML = '<div class="feature-icon">' + features[i].icon + '</div>' +
+                                '<div class="feature-title">' + features[i].title + '</div>' +
+                                '<div class="feature-text">' + features[i].text + '</div>';
                 featuresGrid.appendChild(card);
-            });
+            }
+        }
+
+        function generatePDF() {
+            try {
+                var jsPDF = window.jspdf.jsPDF;
+                var doc = new jsPDF();
+
+                doc.setFillColor(102, 126, 234);
+                doc.rect(0, 0, 210, 50, 'F');
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(24);
+                doc.setFont(undefined, 'bold');
+                doc.text('AI Agent ROI Calculator', 105, 20, { align: 'center' });
+
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'normal');
+                doc.text('Kommercheskom predlozhenie', 105, 30, { align: 'center' });
+                doc.text('RodinX.ai | 2026', 105, 40, { align: 'center' });
+
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(16);
+                doc.setFont(undefined, 'bold');
+                doc.text('Vashi dannye:', 20, 65);
+
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'normal');
+                doc.text('Sotrudnikov: ' + calculationData.employees, 20, 75);
+                doc.text('Chasov v den: ' + calculationData.hoursPerDay, 20, 82);
+                doc.text('Zarplata: ' + formatMoney(calculationData.monthlySalary) + ' rub/mes', 20, 89);
+                doc.text('Tip zadachi: ' + calculationData.taskType + ' (koef. x' + calculationData.multiplier + ')', 20, 96);
+
+                doc.setFillColor(46, 204, 113);
+                doc.rect(15, 105, 180, 7, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'bold');
+                doc.text('VASHA EKONOMIYA', 105, 110, { align: 'center' });
+
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'normal');
+                doc.text('Tekushchie zatraty:', 20, 122);
+                doc.setFont(undefined, 'bold');
+                doc.text(formatMoney(calculationData.currentCostMonth) + ' rub/mes', 120, 122);
+
+                doc.setFont(undefined, 'normal');
+                doc.text('S AI-agentom (-90%):', 20, 130);
+                doc.setFont(undefined, 'bold');
+                doc.text(formatMoney(calculationData.aiCostMonth) + ' rub/mes', 120, 130);
+
+                doc.setFillColor(240, 240, 240);
+                doc.rect(15, 135, 180, 20, 'F');
+                doc.setFont(undefined, 'bold');
+                doc.setFontSize(12);
+                doc.text('Ekonomiya za god:', 20, 145);
+                doc.setFontSize(16);
+                doc.setTextColor(46, 204, 113);
+                doc.text('+' + formatMoney(calculationData.savingsYear) + ' rub', 120, 145);
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                doc.text('(' + formatMoney(calculationData.savingsMonth) + ' rub/mes)', 120, 152);
+
+                doc.setFillColor(102, 126, 234);
+                doc.rect(15, 165, 180, 7, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'bold');
+                doc.text('KLYUCHEVYE POKAZATELI', 105, 170, { align: 'center' });
+
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'normal');
+                doc.text('ROI cherez 12 mesyacev:', 20, 182);
+                doc.setFont(undefined, 'bold');
+                doc.text(calculationData.roi + '%', 120, 182);
+
+                doc.setFont(undefined, 'normal');
+                doc.text('Okupaemost:', 20, 190);
+                doc.setFont(undefined, 'bold');
+                doc.text(calculationData.paybackMonths + ' mesyacev', 120, 190);
+
+                doc.setFont(undefined, 'normal');
+                doc.text('Vysvobozhdaetsya vremeni:', 20, 198);
+                doc.setFont(undefined, 'bold');
+                doc.text(calculationData.timeSavedHours + ' chasov/mes', 120, 198);
+
+                doc.setFont(undefined, 'normal');
+                doc.text('Rost effektivnosti:', 20, 206);
+                doc.setFont(undefined, 'bold');
+                doc.text('90%', 120, 206);
+
+                doc.setFillColor(102, 126, 234);
+                doc.rect(15, 215, 180, 7, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(14);
+                doc.setFont(undefined, 'bold');
+                doc.text('REKOMENDACIYA', 105, 220, { align: 'center' });
+
+                doc.setTextColor(0, 0, 0);
+                var selectedTier = pricingTiers[calculationData.tier];
+                doc.setFontSize(12);
+                doc.text('Tarif: ' + selectedTier.name, 20, 232);
+                doc.setFont(undefined, 'bold');
+                doc.setFontSize(16);
+                doc.setTextColor(102, 126, 234);
+                doc.text(selectedTier.price, 120, 232);
+
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(11);
+                doc.setFont(undefined, 'bold');
+                doc.text('Chto vhodit:', 20, 245);
+
+                doc.setFont(undefined, 'normal');
+                var y = 252;
+                for (var i = 0; i < selectedTier.features.length; i++) {
+                    doc.text('+ ' + selectedTier.features[i], 25, y);
+                    y += 7;
+                }
+
+                doc.setFillColor(240, 240, 240);
+                doc.rect(15, 270, 180, 7, 'F');
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'bold');
+                doc.text('SLEDUYUSHCHIE SHAGI', 105, 275, { align: 'center' });
+
+                doc.setFont(undefined, 'normal');
+                doc.setFontSize(9);
+                doc.text('1. Svyazhites s nami v Telegram: t.me/rodinx_ai', 20, 283);
+                doc.text('2. Obsudim vashi zadachi i trebovaniya', 20, 288);
+                doc.text('3. Poluchite detailed plan vnedreniya', 20, 293);
+
+                doc.save('AI_Agent_ROI_Calculator_KP.pdf');
+                console.log('PDF uspeshno sgenerirov!');
+            } catch (error) {
+                console.error('Oshibka generacii PDF:', error);
+                alert('Proizoshla oshibka pri generacii PDF. Poprobujte eshche raz.');
+            }
         }
 
         function init() {
+            console.log('Inicialization calculator v5...');
+
             calculate();
 
             document.getElementById('employees').addEventListener('input', calculate);
@@ -861,48 +1157,9 @@
             document.getElementById('monthlySalary').addEventListener('input', calculate);
             document.getElementById('taskType').addEventListener('change', calculate);
 
-            document.getElementById('getProposalBtn').addEventListener('click', function() {
-                var employees = document.getElementById('employees').value;
-                var hours = document.getElementById('hoursPerDay').value;
-                var salary = document.getElementById('monthlySalary').value;
-                var taskType = document.getElementById('taskType').value;
-                var savings = document.getElementById('yearlySavings').textContent;
+            document.getElementById('downloadPDFBtn').addEventListener('click', generatePDF);
 
-                var message = '🚀 Новая заявка с ROI Calculator!
-
-' +
-                              '📋 Данные:
-' +
-                              '- Сотрудников: ' + employees + '
-' +
-                              '- Часов/день: ' + hours + '
-' +
-                              '- Зарплата: ' + salary + ' ₽
-' +
-                              '- Тип задачи: ' + taskType + '
-' +
-                              '- Экономия: ' + savings + '
-
-' +
-                              'Клиент хочет КП!';
-
-                alert('Спасибо за интерес! В production версии заявка отправится менеджеру.
-
-Данные:
-' + message);
-            });
-
-            document.getElementById('downloadPDFBtn').addEventListener('click', function() {
-                alert('📄 Функция генерации PDF будет доступна в полной версии.
-
-В PDF войдёт:
-- Детальный расчёт ROI
-- Сравнение до/после
-- Рекомендации по внедрению
-- Коммерческое предложение');
-            });
-
-            console.log('📊 AI Agent ROI Calculator загружен!');
+            console.log('AI Agent ROI Calculator v5 loaded!');
         }
 
         if (document.readyState === 'loading') {
